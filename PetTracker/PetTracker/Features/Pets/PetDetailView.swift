@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct PetDetailView: View {
+    @Environment(ActivityService.self) private var activityService
     let pet: Pet
     @State private var viewModel = PetDetailViewModel()
     @State private var showingAddActivity = false
@@ -52,6 +53,7 @@ struct PetDetailView: View {
             }
         }
         .task {
+            viewModel.inject(activityService: activityService)
             viewModel.loadActivities(for: pet)
         }
     }

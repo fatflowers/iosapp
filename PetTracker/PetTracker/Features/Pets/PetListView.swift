@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct PetListView: View {
+    @Environment(PetService.self) private var petService
     @State private var viewModel = PetListViewModel()
     @State private var showingAddPet = false
 
@@ -47,6 +48,7 @@ struct PetListView: View {
                 }
             }
             .task {
+                viewModel.inject(petService: petService)
                 viewModel.loadPets()
             }
         }

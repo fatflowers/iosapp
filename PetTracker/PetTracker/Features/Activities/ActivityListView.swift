@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActivityListView: View {
+    @Environment(ActivityService.self) private var activityService
     let pet: Pet
     @State private var viewModel = ActivityListViewModel()
 
@@ -19,6 +20,7 @@ struct ActivityListView: View {
         }
         .navigationTitle("All Activities")
         .task {
+            viewModel.inject(activityService: activityService)
             viewModel.loadActivities(for: pet)
         }
     }
