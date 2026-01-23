@@ -20,7 +20,24 @@ struct PetTrackerApp: App {
 }
 
 struct ContentView: View {
+    @State private var selectedTab: AppTab = .pets
+
     var body: some View {
-        PetListView()
+        ZStack(alignment: .bottom) {
+            Group {
+                switch selectedTab {
+                case .pets:
+                    PetListView()
+                case .activities:
+                    AllActivitiesView()
+                case .settings:
+                    SettingsView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            CustomTabBar(selectedTab: $selectedTab)
+        }
+        .ignoresSafeArea(.keyboard)
     }
 }

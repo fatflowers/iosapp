@@ -11,6 +11,13 @@ final class ActivityService {
         self.modelContext = modelContext
     }
 
+    func fetchAll() throws -> [ActivityRecord] {
+        let descriptor = FetchDescriptor<ActivityRecord>(
+            sortBy: [SortDescriptor(\.timestamp, order: .reverse)]
+        )
+        return try modelContext.fetch(descriptor)
+    }
+
     func fetchAll(for pet: Pet) throws -> [ActivityRecord] {
         let petId = pet.id
         let descriptor = FetchDescriptor<ActivityRecord>(

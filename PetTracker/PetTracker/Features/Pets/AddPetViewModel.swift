@@ -5,23 +5,29 @@ import Observation
 @MainActor
 final class AddPetViewModel {
     var name: String = ""
-    var species: String = ""
+    var selectedSpecies: PetSpecies? = nil
     var breed: String = ""
-    var birthDate: Date = Date()
+    var gender: PetGender? = nil
+    var birthDate: Date = Date() {
+        didSet {
+            hasBirthDate = true
+        }
+    }
     var hasBirthDate: Bool = false
 
     var isValid: Bool {
         !name.trimmingCharacters(in: .whitespaces).isEmpty &&
-        !species.trimmingCharacters(in: .whitespaces).isEmpty
+        selectedSpecies != nil
     }
 
     func createPet() -> Pet? {
-        guard isValid else { return nil }
+        guard isValid, let species = selectedSpecies else { return nil }
 
         return Pet(
             name: name.trimmingCharacters(in: .whitespaces),
-            species: species.trimmingCharacters(in: .whitespaces),
+            species: species.rawValue,
             breed: breed.isEmpty ? nil : breed.trimmingCharacters(in: .whitespaces),
+            gender: gender,
             birthDate: hasBirthDate ? birthDate : nil
         )
     }
