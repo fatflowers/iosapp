@@ -129,8 +129,8 @@ struct PetListView: View {
             return viewModel.pets
         }
         return viewModel.pets.filter {
-            $0.name.localizedCaseInsensitiveContains(searchText) ||
-            $0.species.localizedCaseInsensitiveContains(searchText)
+            $0.name.localizedCaseInsensitiveContains(searchText)
+                || $0.species.localizedCaseInsensitiveContains(searchText)
         }
     }
 }

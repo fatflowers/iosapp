@@ -1,0 +1,12 @@
+{
+    "swiftPM": {
+        "configuration": "debug"
+    },
+    "compilationDatabase": {
+        "searchPaths": [
+            "PetTracker/build/Build/Intermediates.noindex"
+        ]
+    },
+    "fallbackBuildSystem": "xcode",
+    "defaultWorkspaceType": "xcode"
+}
